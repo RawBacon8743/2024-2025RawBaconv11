@@ -255,7 +255,7 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
 
 
             if (gamepad1.x) {
-            launchMotorPower = -0.9;
+            launchMotorPower = -0.53;
             }
 
             if (gamepad1.y) {
