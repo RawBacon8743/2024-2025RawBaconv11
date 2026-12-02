@@ -146,6 +146,10 @@ public class MotorPowerTest extends LinearOpMode {
                 frontLeftPower = .70;
             }
 
+            if(gamepad1.b) {
+                frontLeftPower = -.70;
+            }
+
 
             // Send calculated power to wheels
             testMotor.setPower(frontLeftPower);
