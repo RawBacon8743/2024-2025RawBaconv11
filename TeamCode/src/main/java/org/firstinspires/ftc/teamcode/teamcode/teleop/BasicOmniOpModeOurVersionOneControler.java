@@ -248,14 +248,14 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
             if (gamepad1.left_trigger_pressed){ // same as intake right now
                 servoMotorsPower = 0.5;
             } else if (gamepad1.left_bumper) {
-                servoMotorsPower = -0.5;
+                servoMotorsPower = -0.50;
             } else {
                 servoMotorsPower = 0;
             }
 
 
             if (gamepad1.x) {
-            launchMotorPower = -0.53;
+            launchMotorPower = -0.5;
             }
 
             if (gamepad1.y) {
