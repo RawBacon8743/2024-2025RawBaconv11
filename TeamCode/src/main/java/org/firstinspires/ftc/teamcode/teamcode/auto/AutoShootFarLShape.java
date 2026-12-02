@@ -76,6 +76,8 @@ public class AutoShootFarLShape extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
     private DcMotor intakeMotor = null;
+    private DcMotor launchMotor = null;
+    private DcMotor flipperMotor = null;
     //private DcMotorEx leftPod = null;
     //private DcMotorEx rightPod = null;
     //private DcMotorEx perpPod = null;
@@ -103,6 +105,8 @@ public class AutoShootFarLShape extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         intakeMotor = hardwareMap.get(DcMotor.class, "intake");
+        launchMotor = hardwareMap.get(DcMotor.class, "launcher");
+        flipperMotor = hardwareMap.get(DcMotor.class, "flipper");
         //leftPod = hardwareMap.get(DcMotorEx.class, "leftPod");
         //rightPod = hardwareMap.get(DcMotorEx.class, "rightPod");
         //perpPod = hardwareMap.get(DcMotorEx.class, "perpPod");
@@ -186,6 +190,10 @@ public class AutoShootFarLShape extends LinearOpMode {
 
         double breakTime = 0;
 
+        double launchPower = 0;
+
+        double flipperPower = 0;
+
         TargetState targetState = TargetState.target1;
 
         // run until the end of the match (driver presses STOP)
@@ -246,16 +254,23 @@ public class AutoShootFarLShape extends LinearOpMode {
                 case rest1:
                     if (runtime.seconds() > breakTime) {
                         breakTime = runtime.seconds() + 2;
+                        launchPower = .7; //Getting motor up to speed
                         targetState = targetState.shoot1;
                     }
                     break;
                 case shoot1:
                     if (runtime.seconds() > breakTime){
+
+                        flipperPower = 0.7;
+
+                        breakTime = runtime.seconds() + 2;
                         targetState = targetState.target2;
                     }
                     break;
 
                 case target2:
+                    flipperPower = 0;
+
                     target_x_pos   = -36;
                     target_y_pos   = 18;
                     target_heading = Math.toRadians(0);
@@ -386,6 +401,8 @@ public class AutoShootFarLShape extends LinearOpMode {
             backLeftDrive.setPower(backLeftPower);
             backRightDrive.setPower(backRightPower);
             intakeMotor.setPower(intakePower);
+            flipperMotor.setPower(flipperPower);
+            launchMotor.setPower(launchPower);
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
