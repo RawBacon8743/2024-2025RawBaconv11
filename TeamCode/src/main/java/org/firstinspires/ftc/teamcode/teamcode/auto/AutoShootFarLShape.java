@@ -192,6 +192,8 @@ public class AutoShootFarLShape extends LinearOpMode {
 
         double launchPower = 0;
 
+        double intakePower = 0;
+
         double flipperPower = 0;
 
         TargetState targetState = TargetState.target1;
@@ -357,7 +359,7 @@ public class AutoShootFarLShape extends LinearOpMode {
             double frontRightPower = axial - lateral - yaw;
             double backLeftPower   = axial - lateral + yaw;
             double backRightPower  = axial + lateral - yaw;
-            double intakePower;
+
 
             // Normalize the values so no wheel power exceeds 100%
             // This ensures that the robot maintains the desired motion.
@@ -388,11 +390,8 @@ public class AutoShootFarLShape extends LinearOpMode {
             frontRightPower = gamepad1.y ? 1.0 : 0.0;  // Y gamepad
             backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
             */
-            if (gamepad1.right_bumper) {
-                intakePower = 1.0;
-            } else {
-                intakePower = 0.0;
-            }
+
+
 
 
             // Send calculated power to wheels
