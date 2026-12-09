@@ -153,8 +153,14 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
         double trackwidth = 14.375;
         double forward_offset = -4.98; //<- please change it is wrong right now? 8.05 to 8.25 to -8.25 then reversed
 
+        double shakePower = 0.9;
+
+        boolean globalControl = true;
 
         double launchMotorPower = 0;
+
+        double tempAxial = 0;
+        double tempLateral = 0;
 
 
 
@@ -166,6 +172,19 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
             double axial   = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
             double lateral =  gamepad1.left_stick_x;
             double yaw     =  gamepad1.right_stick_x;
+
+            if(globalControl) {
+                tempAxial = axial;
+                tempLateral = lateral;
+
+                lateral = (tempLateral * Math.cos(heading)) - (tempAxial * Math.sin(heading));
+                axial = (tempLateral * Math.sin(heading)) + (tempAxial * Math.cos(heading));
+            }
+
+            double shakeyCoeff = gamepad1.dpad_up ? 4 * Math.PI : 0.0;
+
+            axial += Math.signum(Math.sin(shakeyCoeff * runtime.seconds())) * shakePower;
+
 
             // Combine the joystick requests for each axis-motion to determine each wheel's power.
             // Set up a variable for each drive wheel to save the power level for telemetry.
@@ -255,7 +274,7 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
 
 
             if (gamepad1.x) {
-            launchMotorPower = -0.5;
+                launchMotorPower = -0.5;
             }
 
             if (gamepad1.y) {
@@ -269,6 +288,12 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
                 max_speed = 0.8;
                 //launchMotorPower = 0; // not now sillies
             }
+
+            if (gamepad1.dpadDownWasPressed()) {
+                globalControl = !globalControl;
+            }
+
+
 
 
             // Send calculated power to wheels

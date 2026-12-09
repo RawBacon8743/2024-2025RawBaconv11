@@ -153,6 +153,7 @@ public class BasicOmniOpModeOurVersion extends LinearOpMode {
         double trackwidth = 14.375;
         double forward_offset = -4.98; //<- please change it is wrong right now? 8.05 to 8.25 to -8.25 then reversed
 
+        double shakePower = 0.9;
 
         double launchMotorPower = 0;
 
@@ -166,6 +167,10 @@ public class BasicOmniOpModeOurVersion extends LinearOpMode {
             double axial   = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
             double lateral =  gamepad1.left_stick_x;
             double yaw     =  gamepad1.right_stick_x;
+
+            double shakeyCoeff = gamepad2.dpad_up ? 4 * Math.PI : 0.0;
+
+            axial += Math.signum(Math.sin(shakeyCoeff * runtime.seconds())) * shakePower;
 
             // Combine the joystick requests for each axis-motion to determine each wheel's power.
             // Set up a variable for each drive wheel to save the power level for telemetry.
@@ -268,6 +273,7 @@ public class BasicOmniOpModeOurVersion extends LinearOpMode {
                 max_speed = 0.8;
                 //launchMotorPower = 0; // not now sillies
             }
+
 
 
             // Send calculated power to wheels
