@@ -155,7 +155,7 @@ public class BasicOmniOpModeOurVersionOneControler extends LinearOpMode {
 
         double shakePower = 0.9;
 
-        boolean globalControl = true;
+        boolean globalControl = false; // Starting state
 
         double launchMotorPower = 0;
 
