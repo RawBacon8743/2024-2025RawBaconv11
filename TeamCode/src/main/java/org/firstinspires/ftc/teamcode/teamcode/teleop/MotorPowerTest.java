@@ -27,7 +27,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode.teleop;
+package org.firstinspires.ftc.teamcode.teamcode.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -106,6 +106,10 @@ public class MotorPowerTest extends LinearOpMode {
         runtime.reset();
 
         //Odometry variables
+
+
+        double frontLeftPower = 0;
+        double power = 0.5;
       
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
@@ -121,6 +125,13 @@ public class MotorPowerTest extends LinearOpMode {
             // This ensures that the robot maintains the desired motion.
           
 
+            if (gamepad1.dpadUpWasPressed()) {
+                power = Math.min(power + 0.05, 1.0);
+            }
+
+            if (gamepad1.dpadDownWasPressed()) {
+                power = Math.max(power - 0.05, -1.0);
+            }
           
 
            
@@ -141,13 +152,15 @@ public class MotorPowerTest extends LinearOpMode {
             frontRightPower = gamepad1.y ? 1.0 : 0.0;  // Y gamepad
             backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
             */
-            double frontLeftPower = 0;
+
+            frontLeftPower = 0;
+
             if(gamepad1.a) {
-                frontLeftPower = .70;
+                frontLeftPower = power;
             }
 
             if(gamepad1.b) {
-                frontLeftPower = -.70;
+                frontLeftPower = -power;
             }
 
 
@@ -156,6 +169,7 @@ public class MotorPowerTest extends LinearOpMode {
           
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
+            telemetry.addData("Power", power);
             telemetry.update();
             
             
