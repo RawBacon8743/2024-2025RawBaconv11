@@ -65,7 +65,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Basic: Omni Linear OpMode Two Controler", group="Linear OpMode")
+@TeleOp(name="Basic: Omni Linear OpMode 2 Two 2 Controller", group="Linear OpMode")
 //@Disabled
 public class BasicOmniOpModeOurVersion extends LinearOpMode {
 
@@ -155,7 +155,12 @@ public class BasicOmniOpModeOurVersion extends LinearOpMode {
 
         double shakePower = 0.9;
 
+        boolean globalControl = false; // Starting state
+
         double launchMotorPower = 0;
+
+        double tempAxial = 0;
+        double tempLateral = 0;
 
 
 
@@ -167,6 +172,14 @@ public class BasicOmniOpModeOurVersion extends LinearOpMode {
             double axial   = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
             double lateral =  gamepad1.left_stick_x;
             double yaw     =  gamepad1.right_stick_x;
+
+            if(globalControl) {
+                tempAxial = axial;
+                tempLateral = lateral;
+
+                lateral = (tempLateral * Math.cos(heading)) - (tempAxial * Math.sin(heading));
+                axial = (tempLateral * Math.sin(heading)) + (tempAxial * Math.cos(heading));
+            }
 
             double shakeyCoeff = gamepad2.dpad_up ? 4 * Math.PI : 0.0;
 
@@ -272,6 +285,10 @@ public class BasicOmniOpModeOurVersion extends LinearOpMode {
             } else {
                 max_speed = 0.8;
                 //launchMotorPower = 0; // not now sillies
+            }
+
+            if (gamepad1.dpadDownWasPressed()) {
+                globalControl = !globalControl;
             }
 
 

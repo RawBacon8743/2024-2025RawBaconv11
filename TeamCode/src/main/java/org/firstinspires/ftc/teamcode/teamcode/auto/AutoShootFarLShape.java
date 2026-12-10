@@ -243,7 +243,7 @@ public class AutoShootFarLShape extends LinearOpMode {
                 case target1:
 
                     target_x_pos   = 0;
-                    target_y_pos   = 10;
+                    target_y_pos   = -2;
                     target_heading = Math.toRadians(0);
                     //target_heading = Math.toRadians(135);
 
@@ -254,16 +254,19 @@ public class AutoShootFarLShape extends LinearOpMode {
                     }
                     break;
                 case rest1:
+                    launchPower = -0.58; //Getting motor up to speed
                     if (runtime.seconds() > breakTime) {
-                        breakTime = runtime.seconds() + 2;
-                        launchPower = .7; //Getting motor up to speed
+                        breakTime = runtime.seconds() + 4;
+
                         targetState = targetState.shoot1;
                     }
                     break;
                 case shoot1:
+                    flipperPower = 0.7;
+                    intakePower = 0.5;
                     if (runtime.seconds() > breakTime){
 
-                        flipperPower = 0.7;
+
 
                         breakTime = runtime.seconds() + 2;
                         targetState = targetState.target2;
@@ -272,9 +275,10 @@ public class AutoShootFarLShape extends LinearOpMode {
 
                 case target2:
                     flipperPower = 0;
+                    intakePower = 0;
 
-                    target_x_pos   = -36;
-                    target_y_pos   = 18;
+                    target_x_pos   = 36;
+                    target_y_pos   = -18;
                     target_heading = Math.toRadians(0);
                     //target_heading = Math.toRadians(-90); // it took an unoptimal rotation.
 
@@ -292,8 +296,8 @@ public class AutoShootFarLShape extends LinearOpMode {
                     }
                     break;
                 case target3:
-                    target_x_pos = -44;
-                    target_y_pos = 88;
+                    target_x_pos = 44;
+                    target_y_pos = -88;
                     target_heading = Math.toRadians(0);
                     
                     if (inRange){
